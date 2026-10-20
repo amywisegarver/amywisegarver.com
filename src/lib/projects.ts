@@ -17,13 +17,13 @@ export type Block = { anchor?: "problem" | "solution" } & (
       type: "numbered";
       heading: string;
       intro?: string;
-      items: { title: string; body: string }[];
+      items: { title: string; body?: string }[];
     }
   | { type: "quote"; text: string; attribution?: string }
   | {
       type: "compare";
-      before: { title: string; body: string; image?: string };
-      after: { title: string; body: string; image?: string };
+      before: { title: string; body?: string; image?: string };
+      after: { title: string; body?: string; image?: string };
     }
   | {
       type: "decisions";
@@ -416,6 +416,209 @@ export const projects: Project[] = [
           "Supported Marvin's goal of increasing project closing ratios through clearer design intent",
           "Positioned Marvin as a more competitive digital leader by providing tools not widely available in the window/door industry",
           "Created a foundation for future features like dynamic pricing, performance visualization, and multi-unit assemblies",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "editorial-content-template",
+    title: "Editorial Content Template",
+    client: "Consumer Reports",
+    tags: ["Content Templates", "Design System", "AI + Search"],
+    status: "live",
+    summary:
+      "An editorial-first template that unifies Consumer Reports' short- and mid-form advice under one governed structure — built to be trusted by readers and found by search and AI.",
+    cover: { from: "#0f2a1a", to: "#1f6b3a" },
+    image: "/images/consumer-reports/cover.png",
+    role: [
+      "Designed the Editorial Content template and its four variations",
+      "Ran discovery across existing articles, competitors, and SEO and AI optimization research",
+      "Planned and synthesized two rounds of user testing",
+      "Defined the patterns now governed as required across the template",
+    ],
+    team: [
+      "1 Senior Product Designer 🙋",
+      "1 Design Director",
+      "1 Project Manager",
+      "2 Developers",
+    ],
+    stats: [
+      { value: "4.8/5", label: "ease of finding the main takeaway" },
+      { value: "10/10", label: "found ways to dig deeper, up from 7/10" },
+      { value: "14 of 20", label: "would engage with AskCR, the strongest AI interest of any round" },
+    ],
+    blocks: [
+      {
+        type: "text-image",
+        heading: "What is the Editorial Content template?",
+        paragraphs: [
+          "An editorial-first template that unifies Consumer Reports' short- and mid-form advice under one governed structure.",
+        ],
+        image: "/images/consumer-reports/what-is.png",
+      },
+      {
+        type: "text-image",
+        heading: "Why did CR need new content templates?",
+        paragraphs: [
+          "CR is funded by its members.",
+          "As readers turn to search and AI for advice, CR's independent, expert-tested guidance needed to show up first, and show why it's worth trusting and paying for.",
+        ],
+        image: "/images/consumer-reports/why.png",
+      },
+      {
+        type: "numbered",
+        anchor: "problem",
+        heading: "What problem were we solving?",
+        items: [
+          { title: "Fragmented legacy article formats" },
+          { title: "Inconsistent trust and expertise signals" },
+          { title: "Readers turning to Google and AI for answers" },
+        ],
+      },
+      {
+        type: "compare",
+        before: {
+          title: "Before redesign",
+          image: "/images/consumer-reports/before.png",
+        },
+        after: {
+          title: "After redesign",
+          image: "/images/consumer-reports/after.png",
+        },
+      },
+      {
+        type: "numbered",
+        anchor: "solution",
+        heading: "What did the new template need to do?",
+        intro: "The new template needed to:",
+        items: [
+          { title: "Make advice clearer and easier to scan" },
+          { title: "Strengthen visible expertise and trust" },
+          { title: "Improve discoverability across search and AI" },
+          { title: "Reduce editorial workflow friction" },
+          { title: "Stay consistent across every vertical" },
+        ],
+      },
+      {
+        type: "numbered",
+        heading: "What did discovery uncover?",
+        items: [
+          { title: "Structure was consistent, but not intent-driven" },
+          { title: "Trust signals varied widely" },
+          { title: "Membership asks sent mixed signals" },
+          { title: "AI favors quotable answers" },
+        ],
+      },
+      {
+        type: "image",
+        src: "/images/consumer-reports/discovery.png",
+        full: true,
+      },
+      {
+        type: "numbered",
+        heading: "How did we design every section?",
+        intro: "We designed every section to be:",
+        items: [
+          { title: "Retrievable", body: "Questions as headings, answers first." },
+          { title: "Clear", body: "Short, self-contained sections." },
+          { title: "Quotable", body: "Specific, evidence-backed claims." },
+        ],
+      },
+      {
+        type: "numbered",
+        heading: "What rules keep content readable by people and AI?",
+        items: [
+          {
+            title: "The “first-sentence answer” rule",
+            body: "Place the most critical summary or answer in the first sentence after a heading. LLMs are programmed to prioritize these “definitions” for their own summaries.",
+          },
+          {
+            title: "Whitespace and “chunking”",
+            body: "Breaking text into 2–4 sentence paragraphs reduces cognitive load for users and prevents AI from missing key points buried in a wall of text.",
+          },
+          {
+            title: "Clear visual boundaries",
+            body: "Borders or shading on a summary box help users, but for AI it's the heading hierarchy that matters. Never skip levels (e.g., jumping from H2 to H4), as this breaks the AI's “logical map” of the article.",
+          },
+        ],
+      },
+      {
+        type: "text",
+        heading: "How did the template flex?",
+        paragraphs: [
+          "Four variations of one governed template: basic editorial, step-by-step, checklist, and article series.",
+        ],
+      },
+      {
+        type: "image",
+        src: "/images/consumer-reports/variations.png",
+        full: true,
+        plain: true,
+      },
+      {
+        type: "numbered",
+        heading: "What did two rounds of testing show?",
+        items: [
+          { title: "Readers want the answer up top" },
+          { title: "Trust still matters, even with AI" },
+          { title: "AI prompts drive exploration" },
+        ],
+      },
+      {
+        type: "image",
+        src: "/images/consumer-reports/testing.png",
+        full: true,
+        plain: true,
+      },
+      {
+        type: "decisions",
+        heading: "What were the key design decisions?",
+        items: [
+          {
+            title: "An answer-first quick summary",
+            image: "/images/consumer-reports/decision-1.png",
+            body: [
+              "A short summary box sits at the top of the article: a one-sentence takeaway first, followed by the key points as brief bullets, so readers and AI get the answer immediately.",
+            ],
+          },
+          {
+            title: "A sticky expertise rail",
+            image: "/images/consumer-reports/decision-2.png",
+            body: [
+              "The author's photo, title, bio, and publish and update dates stay alongside the article, so it's always clear who wrote it and why to trust them.",
+            ],
+          },
+          {
+            title: "Research that sparks curiosity",
+            image: "/images/consumer-reports/decision-3.png",
+            body: [
+              "An expert panel lists the credentialed experts behind the story with their institutions and areas of expertise, and the research the article cites is linked inline.",
+            ],
+          },
+          {
+            title: "Structure built for search + AI",
+            image: "/images/consumer-reports/decision-4.png",
+            body: [
+              "Sections open with a question-style heading and a one-sentence answer, followed by short, self-contained paragraphs with specific, evidence-backed claims.",
+            ],
+          },
+          {
+            title: "AskCR + contextual chat sparks",
+            image: "/images/consumer-reports/decision-5.png",
+            body: [
+              "Article-specific follow-up questions appear in context, with a short answer and an “Ask a follow up” prompt that invites readers to keep exploring.",
+            ],
+          },
+        ],
+      },
+      {
+        type: "outcomes",
+        heading: "What did testing validate?",
+        items: [
+          "4.8/5 ease of finding the main takeaway",
+          "10/10 found ways to dig deeper, up from 7/10",
+          "14 of 20 said they would engage with AskCR, the strongest AI interest of any round",
+          "Quick summary and expert panel are now governed as required patterns",
         ],
       },
     ],

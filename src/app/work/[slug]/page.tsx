@@ -29,7 +29,8 @@ export default async function CaseStudy(props: PageProps<"/work/[slug]">) {
   const project = getProject(slug);
   if (!project) notFound();
 
-  const otherProject = projects.find((p) => p.slug !== project.slug);
+  const otherProject =
+    projects[(projects.findIndex((p) => p.slug === project.slug) + 1) % projects.length];
 
   const navSections = [{ id: "overview", label: "Overview" }];
   if (project.blocks.some((b) => b.anchor === "problem")) {

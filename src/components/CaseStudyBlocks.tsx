@@ -26,6 +26,18 @@ const DIMENSIONS: Record<string, { w: number; h: number }> = {
   "/images/window-tool/decision-05.png": { w: 1081, h: 1200 },
   "/images/window-tool/decision-06.png": { w: 871, h: 1200 },
   "/images/window-tool/decision-07.png": { w: 1200, h: 1064 },
+  "/images/consumer-reports/what-is.png": { w: 888, h: 468 },
+  "/images/consumer-reports/why.png": { w: 941, h: 677 },
+  "/images/consumer-reports/before.png": { w: 589, h: 351 },
+  "/images/consumer-reports/after.png": { w: 585, h: 351 },
+  "/images/consumer-reports/discovery.png": { w: 815, h: 642 },
+  "/images/consumer-reports/variations.png": { w: 744, h: 528 },
+  "/images/consumer-reports/testing.png": { w: 875, h: 465 },
+  "/images/consumer-reports/decision-1.png": { w: 770, h: 360 },
+  "/images/consumer-reports/decision-2.png": { w: 360, h: 510 },
+  "/images/consumer-reports/decision-3.png": { w: 640, h: 345 },
+  "/images/consumer-reports/decision-4.png": { w: 730, h: 325 },
+  "/images/consumer-reports/decision-5.png": { w: 390, h: 550 },
 };
 
 function dims(src: string) {
@@ -155,9 +167,11 @@ function NumberedBlock({
               <h3 className="font-display text-lg text-ink mt-2 mb-1">
                 {item.title}
               </h3>
-              <p className="text-sm text-muted leading-relaxed">
-                {item.body}
-              </p>
+              {item.body && (
+                <p className="text-sm text-muted leading-relaxed">
+                  {item.body}
+                </p>
+              )}
             </div>
           </Reveal>
         ))}
@@ -196,7 +210,9 @@ function CompareBlock({
             <p className="font-mono text-xs uppercase tracking-widest text-muted mb-3">
               {block.before.title}
             </p>
+            {block.before.body && (
             <p className="text-muted leading-relaxed">{block.before.body}</p>
+          )}
           </div>
           {block.before.image && (
             <div className="rounded-lg overflow-hidden border border-line">
@@ -217,7 +233,9 @@ function CompareBlock({
             <p className="font-mono text-xs uppercase tracking-widest text-accent mb-3">
               {block.after.title}
             </p>
+            {block.after.body && (
             <p className="text-ink/80 leading-relaxed">{block.after.body}</p>
+          )}
           </div>
           {block.after.image && (
             <div className="rounded-lg overflow-hidden border border-line">
