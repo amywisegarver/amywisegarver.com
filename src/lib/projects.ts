@@ -47,13 +47,14 @@ export type Project = {
   cover: { from: string; to: string };
   image: string;
   heroImage?: string;
+  draft?: boolean;
   role: string[];
   team: string[];
   stats: Stat[];
   blocks: Block[];
 };
 
-export const projects: Project[] = [
+const allProjects: Project[] = [
   {
     slug: "scenes-automations",
     title: "Scenes + Automations",
@@ -422,6 +423,7 @@ export const projects: Project[] = [
   },
   {
     slug: "editorial-content-template",
+    draft: true,
     title: "Editorial Content Template",
     client: "Consumer Reports",
     tags: ["Content Templates", "Design System", "AI + Search"],
@@ -624,6 +626,9 @@ export const projects: Project[] = [
     ],
   },
 ];
+
+// Drafts stay in the codebase but are hidden from the site; remove `draft: true` to publish.
+export const projects = allProjects.filter((p) => !p.draft);
 
 export function getProject(slug: string) {
   return projects.find((p) => p.slug === slug);
